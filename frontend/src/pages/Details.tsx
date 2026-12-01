@@ -564,7 +564,7 @@ const Details = () => {
             product && (
               <button
                 disabled={addToCartLoading || updateCartLoading}
-                className={`bg-primary dark:bg-white dark:text-primary text-white py-3 rounded-lg flex justify-center items-center gap-x-2 mt-5 font-medium px-6 w-fit cursor-pointer ${addToCartLoading || updateCartLoading ? "opacity-60" : ""} transition-all active:scale-95`}
+                className={`bg-primary text-white py-3 rounded-lg flex justify-center items-center gap-x-2 mt-5 font-medium px-6 w-fit cursor-pointer ${addToCartLoading || updateCartLoading ? "opacity-60" : ""} transition-all active:scale-95`}
                 onClick={handleAddToCart}
               >
                 {addToCartLoading || updateCartLoading ? (

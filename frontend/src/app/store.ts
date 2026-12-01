@@ -9,6 +9,8 @@ import productsApi from "./services/products";
 import cartApi from "./services/cart";
 import reviewsApi from "./services/reviews";
 import { setupListeners } from "@reduxjs/toolkit/query";
+import ordersApi from "./services/order";
+import paymentApi from "./services/payment";
 
 const store = configureStore({
   reducer: {
@@ -19,6 +21,8 @@ const store = configureStore({
     [productsApi.reducerPath]: productsApi.reducer,
     [cartApi.reducerPath]: cartApi.reducer,
     [reviewsApi.reducerPath]: reviewsApi.reducer,
+    [ordersApi.reducerPath]: ordersApi.reducer,
+    [paymentApi.reducerPath]: paymentApi.reducer,
     user: userSlice,
     cart: cartSlice,
   },
@@ -29,7 +33,9 @@ const store = configureStore({
       categoriesApi.middleware,
       productsApi.middleware,
       cartApi.middleware,
-      reviewsApi.middleware
+      reviewsApi.middleware,
+      ordersApi.middleware,
+      paymentApi.middleware,
     ),
 });
 

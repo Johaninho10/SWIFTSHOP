@@ -326,3 +326,82 @@ export const updateCart = asyncHander(
     });
   },
 );
+
+export const clearCart = asyncHander(async (req: Request, res: Response) => {
+  const { token, cartToken } = req.cookies;
+
+  if (token) {
+    const { userId } = jwt.verify(
+      token,
+      String(process.env.JWT_SECRET_KEY),
+    ) as AuthPayload;
+
+    const user = await prisma.user.findUnique({
+      where: {
+        id: userId,
+      },
+    });
+
+    if (!user) {
+      throw new Error("User not found");
+    }
+
+    if (!user.cartId) {
+      throw new Error("Cart id is required");
+    }
+
+    const cart = await prisma.cart.findUnique({
+      where: {
+        id: user.cartId,
+      },
+    });
+
+    if (!cart) {
+      throw new Error("Cart not found");
+    }
+
+    await prisma.cartItems.deleteMany({
+      where: {
+        cartId: cart.id,
+      },
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Cart cleared!",
+    });
+    return;
+  } else if (cartToken) {
+    const { cartId } = jwt.verify(
+      cartToken,
+      String(process.env.JWT_SECRET_KEY),
+    ) as CartPayload;
+
+    if (!cartId) {
+      throw new Error("The cart id is abscent in the cart token");
+    }
+
+    const cart = await prisma.cart.findUnique({
+      where: {
+        id: cartId,
+      },
+    });
+
+    if (!cart) {
+      throw new Error("Cart not found!");
+    }
+
+    await prisma.cartItems.deleteMany({
+      where: {
+        cartId: cart.id,
+      },
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Cart cleared!",
+    });
+  } else {
+    throw new Error("The cart Id is required");
+  }
+});

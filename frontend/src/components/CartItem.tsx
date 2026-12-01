@@ -42,6 +42,7 @@ const CartItem = (item: CartItem) => {
   const dispatch = useDispatch();
 
   const handleUpdateCart = async (qty: number) => {
+    const prev = quantity
     try {
       if (qty < 0) {
         throw new Error();
@@ -51,10 +52,7 @@ const CartItem = (item: CartItem) => {
         quantity: qty,
         color: item.color,
       }).unwrap();
-
-      console.log(result.success);
       
-
       if (!result.success) {
         throw new Error(result.message);
       }
@@ -80,10 +78,10 @@ const CartItem = (item: CartItem) => {
         });
         toast.success("Cart Updated");
       }
+      setQuantity(qty.toString())
       dispatch(setCart(cartCopy));
     } catch (error) {
-      console.log(error);
-
+      setQuantity(prev)
       toast.error("Something went wrong");
     }
   };
@@ -152,7 +150,6 @@ const CartItem = (item: CartItem) => {
               onClick={async () => {
                 if (item.quantity !== 1) {
                   await handleUpdateCart(item.quantity - 1);
-                  setQuantity((prev) => String(Number(prev) - 1));
                 }
               }}
             >
@@ -195,7 +192,6 @@ const CartItem = (item: CartItem) => {
               disabled={isLoading}
               onClick={async () => {
                 await handleUpdateCart(item.quantity + 1);
-                setQuantity((prev) => String(Number(prev) + 1));
               }}
             >
               <Plus size={14} />

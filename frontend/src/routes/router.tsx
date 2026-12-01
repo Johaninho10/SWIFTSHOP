@@ -9,6 +9,7 @@ import WishList from "../pages/WishList";
 import Cart from "../pages/Cart";
 import Details from "../pages/Details";
 import Search from "../pages/Search";
+import Status from "../pages/Status";
 
 const router = createBrowserRouter([
   {
@@ -50,6 +51,10 @@ const router = createBrowserRouter([
           {
             path: "/wishlist",
             element: <WishList />,
+          },
+          {
+            path: "/status/:reference",
+            element: <Status />,
           },
         ],
       },

@@ -5,7 +5,7 @@ const baseUrl = import.meta.env.VITE_BASE_URL + "/user";
 const userApi = createApi({
   reducerPath: "userApi",
   baseQuery: fetchBaseQuery({ baseUrl: baseUrl, credentials: "include" }),
-  tagTypes: ["Wishlist"],
+  tagTypes: ["Wishlist", "Cart"],
   endpoints: (build) => ({
     getUser: build.query({
       query: () => "",
@@ -16,6 +16,7 @@ const userApi = createApi({
     }),
     getCart: build.query({
       query: () => "/cart",
+      providesTags: ["Cart"]
     }),
   }),
 });

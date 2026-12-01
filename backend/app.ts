@@ -10,11 +10,16 @@ import subCategoryRouter from "./routes/subcategory.routes.js";
 import productRouter from "./routes/product.routes.js";
 import cartRouter from "./routes/cart.routes.js";
 import reviewRouter from "./routes/reviews.routes.js";
+import orderRouter from "./routes/order.routes.js";
 import type { Request, Response } from "express";
+import webhookRouter from "./routes/webhook.routes.js";
+import paymentRouter from "./routes/payment.routes.js";
 
 // Creating express server
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+app.use("/webhook", webhookRouter);
 
 // Basic Middlewares
 app.use(express.json());
@@ -46,6 +51,8 @@ app.use("/api/v1/subcategory", subCategoryRouter);
 app.use("/api/v1/product", productRouter);
 app.use("/api/v1/cart", cartRouter);
 app.use("/api/v1/review", reviewRouter);
+app.use("/api/v1/order", orderRouter);
+app.use("/api/v1/payment", paymentRouter);
 
 // Error Middleware
 app.use(errorMiddleware);
