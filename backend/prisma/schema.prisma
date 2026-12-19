@@ -171,6 +171,8 @@ model Payment {
   status            PaymentStatus @default(PENDING)
   orderId           String        @unique @db.Uuid
   order             Order         @relation(fields: [orderId], references: [id])
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @default(now()) @updatedAt
 }
 
 enum Role {

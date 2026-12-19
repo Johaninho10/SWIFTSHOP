@@ -26,8 +26,8 @@ function isValid(
 
 export const webhookController = asyncHandler(
   async (req: Request, res: Response) => {
-    const signature = req.get("x-webhook-signature");
-    const timestamp = req.get("x-webhook-timestamp");
+    const signature = req.get("X-Webhook-Signature");
+    const timestamp = req.get("X-Webhook-Timestamp");
 
     if (!signature || !timestamp) {
       return;
@@ -37,7 +37,7 @@ export const webhookController = asyncHandler(
       req.body.toString("utf8"),
       signature,
       timestamp,
-      process.env.ALPHAPAY_WEBHOOK_SECRET!,
+      process.env.SASPAY_WEBHOOK_SECRET!,
     );
 
     if (!isSignatureValid) {
@@ -46,7 +46,6 @@ export const webhookController = asyncHandler(
 
     const notification = JSON.parse(req.body.toString("utf-8"));
 
-    console.log(notification);
 
     if (!notification.data) {
       return;

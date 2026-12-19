@@ -9,7 +9,7 @@ export const createOrder = asyncHandler(
     try {
       const { user } = req;
 
-      if (!process.env.ALPHAPAY_SECRET_KEY) {
+      if (!process.env.SASPAY_API_KEY) {
         throw new Error("Api key required");
       }
 
@@ -84,11 +84,11 @@ export const createOrder = asyncHandler(
       };
 
       const { data } = await axios.post(
-        "https://sandbox-api.alphapay.me/api/v1/checkout-sessions/",
+        "https://sandbox-api.saspay.me/api/v1/checkout-sessions/",
         body,
         {
           headers: {
-            Authorization: `Bearer ${process.env.ALPHAPAY_SECRET_KEY}`,
+            Authorization: `Bearer ${process.env.SASPAY_API_KEY}`,
           },
         },
       );
@@ -102,20 +102,9 @@ export const createOrder = asyncHandler(
         },
       });
 
-      const paymentToken = jwt.sign(
-        { reference: payment.reference },
-        process.env.JWT_SECRET_KEY!,
-        { expiresIn: "10m" },
-      );
 
       res
         .status(200)
-        .cookie("paymentToken", paymentToken, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === "PRODUCTION",
-          maxAge: 10 * 60 * 1000,
-          sameSite: process.env.NODE_ENV === "PRODUCTION" ? "none" : "lax",
-        })
         .json({
           success: true,
           checkoutUrl: data.data.checkout_url,
