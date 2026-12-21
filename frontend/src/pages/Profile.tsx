@@ -105,6 +105,7 @@ const Profile = () => {
         throw new Error(result.message);
       }
     } catch (error: any) {
+      console.log(error);
       toast.error(error.message);
     }
   };

@@ -32,15 +32,15 @@ const WishList = () => {
     <div className="w-screen min-h-screen dark:bg-gray-950 pt-[10vh]">
       <Navbar />
       <div className="pt-10 pb-5 px-5 md:px-[5%] lg:px-[10%]">
-        <h1 className="text-3xl text-slate-700 dark:text-gray-300 font-medium mb-2">
+        {isLoading ? <Skeleton variant="rectangular" className="h-5! w-80! mb-4! rounded-lg!"/> : <h1 className="text-3xl text-slate-700 dark:text-gray-300 font-medium mb-2">
           Your Wishlist
-        </h1>
+        </h1>}
         {isLoading ? (
-          <Skeleton variant="rounded" className="h-2! w-40!" />
+          <Skeleton variant="rounded" className="h-3! w-40!" />
         ) : data && data.success && data.products.length === 0 ? (
-          <p className="text-slate-600">You haven't save a product yet!</p>
+          <p className="text-slate-600 dark:text-gray-400">You haven't save a product yet!</p>
         ) : (
-          <p className="text-slate-600">
+          <p className="text-slate-600 dark:text-gray-400">
             You saved{" "}
             <span className="text-primary font-medium text-[18px]">
               {data.products.length}

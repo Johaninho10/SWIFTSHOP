@@ -136,17 +136,16 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone size={15} className="text-blue-400 shrink-0" />
-                <span>+237 600 000 000</span>
+                <span>+237 690 321 390</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <MapPin size={15} className="text-blue-400 shrink-0" />
-                <span>Cameroon</span>
+                <span>Douala, Cameroon</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
           <p>
             &copy; {new Date().getFullYear()} SWIFTSHOP. All rights reserved.
