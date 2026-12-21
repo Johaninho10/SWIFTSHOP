@@ -23,7 +23,7 @@ const userApi = createApi({
     }),
     updateInformations: build.mutation({
       query: (body) => ({
-        url: "/",
+        url: "",
         method: "PATCH",
         body,
       }),

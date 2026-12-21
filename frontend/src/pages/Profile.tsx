@@ -63,7 +63,8 @@ const Profile = () => {
   const handleSubmitInfos: SubmitHandler<InfoInputs> = async (inputs) => {
     try {
       const result = await updateInfos(inputs).unwrap();
-
+      console.log(result);
+      
       if (result.success) {
         dispatch(setUser(result.user));
         toast.success(result.message);

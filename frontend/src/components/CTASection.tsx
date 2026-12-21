@@ -6,8 +6,8 @@ const CTASection = () => {
   return (
     <section className="px-4 sm:px-6 md:px-[5%] lg:px-[10%] dark:bg-gray-950 pb-16">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, x: -50 }}
+        whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="relative overflow-hidden rounded-3xl bg-linear-to-r from-inverse via-[#0b2a64] to-primary px-6 py-10 sm:px-10 md:px-14 md:py-14 shadow-xl"

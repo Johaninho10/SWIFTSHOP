@@ -6,11 +6,13 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Hero = () => {
   const [paginationEl, setPaginationEl] = useState<HTMLDivElement | null>(null);
   const prevEl = useRef<HTMLButtonElement>(null);
   const nextEl = useRef<HTMLButtonElement>(null);
+  const navigate = useNavigate()
   return (
     <div className="px-5 md:px-[5%] lg:px-[10%] bg-secondary dark:bg-gray-950 py-10 transition-all">
       <div className="relative">
@@ -61,7 +63,10 @@ const Hero = () => {
               <h1 className="max-w-lg md:text-[40px] md:leading-12 text-2xl font-semibold text-slate-700 dark:text-white max-md:text-center">
                 Experience Pure Sound - Your Perfect Headphones Awaits
               </h1>
-              <button className="bg-primary text-white py-3 rounded-md px-8 self-start mt-5">
+              <button
+                className="bg-primary text-white py-3 rounded-md px-8 self-start mt-5"
+                onClick={() => navigate("/search")}
+              >
                 Shop Now
               </button>
             </div>
@@ -78,7 +83,10 @@ const Hero = () => {
               <h1 className="max-w-lg md:text-[40px] md:leading-12 text-2xl font-semibold text-slate-700 dark:text-white max-md:text-center">
                 Next-Level Gaming Starts Here - Discover PlayStation 5 Today!
               </h1>
-              <button className="bg-primary text-white py-3 rounded-md px-8 self-start mt-5">
+              <button
+                className="bg-primary text-white py-3 rounded-md px-8 self-start mt-5"
+                onClick={() => navigate("/search")}
+              >
                 Shop Now
               </button>
             </div>
@@ -95,7 +103,10 @@ const Hero = () => {
               <h1 className="max-w-lg md:text-[40px] md:leading-12 text-2xl font-semibold text-slate-700 dark:text-white max-md:text-center">
                 Power Meets Elegance - Apple MacBook Pro is Here for you!
               </h1>
-              <button className="bg-primary text-white py-3 rounded-md px-8 self-start mt-5">
+              <button
+                className="bg-primary text-white py-3 rounded-md px-8 self-start mt-5"
+                onClick={() => navigate("/search")}
+              >
                 Shop Now
               </button>
             </div>

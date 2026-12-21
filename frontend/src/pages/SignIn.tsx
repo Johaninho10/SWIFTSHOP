@@ -82,7 +82,7 @@ const SignIn = () => {
               <span>Back to store</span>
             </Link>
 
-            <Link to="/" className="lg:hidden">
+            <Link to="/" className="">
               <img
                 src={theme === "dark" ? "/logo-white.png" : "/logo.png"}
                 alt="SWIFTSHOP"
