@@ -25,7 +25,7 @@ const SearchInput = ({
 
   return (
     <div className="w-9/10 max-w-110 mx-auto relative">
-      <Search className="absolute text-slate-700 left-5 top-1/2 -translate-y-1/2 dark:text-gray-400" />
+      <Search className="absolute text-slate-600 left-5 top-1/2 -translate-y-1/2 dark:text-gray-400" />
       {query.length > 0 && (
         <button
           onClick={() => {
@@ -41,7 +41,7 @@ const SearchInput = ({
       )}
       <input
         type="text"
-        className="w-full bg-[#EEF0FF] dark:bg-gray-700 text-slate-700 dark:text-gray-400 py-2.5 border border-slate-400 rounded-lg pl-13 px-9 text-[18px]"
+        className="w-full bg-primary/5 focus:border-primary focus:ring focus:ring-primary dark:bg-gray-700 text-slate-600 dark:text-gray-400 py-2.5 border border-slate-400 rounded-lg pl-13 px-9 text-[18px] transition-all"
         placeholder="Search for something..."
         value={input}
         onChange={(e) => {

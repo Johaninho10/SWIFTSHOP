@@ -16,7 +16,7 @@ const CTASection = () => {
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 left-1/3 h-64 w-64 rounded-full bg-primary/30 blur-3xl" />
 
-        <div className="relative z-10 flex flex-col-reverse md:flex-row items-center justify-between gap-8">
+        <div className="relative flex flex-col-reverse md:flex-row items-center justify-between gap-8">
           {/* Left Copy & CTA */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left max-w-xl space-y-4">
             

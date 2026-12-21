@@ -55,9 +55,8 @@ const Profile = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [updateInfos] = useUpdateInformationsMutation();
   const [updatePassword] = useUpdatePasswordMutation();
-  const [signOut, {isLoading: signoutLoading}] = useSignOutMutation()
-  const navigate = useNavigate()
-
+  const [signOut, { isLoading: signoutLoading }] = useSignOutMutation();
+  const navigate = useNavigate();
 
   const dispatch = useDispatch();
 
@@ -68,6 +67,8 @@ const Profile = () => {
       if (result.success) {
         dispatch(setUser(result.user));
         toast.success(result.message);
+      } else {
+        throw new Error(result.message);
       }
     } catch (error: any) {
       toast.error(error.message);
@@ -90,25 +91,23 @@ const Profile = () => {
     }
   };
 
-    const handleSignOut = async () => {
-      try {
-        const result = await signOut({}).unwrap();
-        if (result.success) {
-          toast.success(result.message);
-          localStorage.removeItem("user");
-          dispatch(setUser(null));
-          dispatch(setCart([]));
-          
-          navigate("/");
-        }
-      } catch (error) {
-        if (error instanceof Error) {
-          toast.error(error.message);
-        } else {
-          toast.error("Unknown Error");
-        }
+  const handleSignOut = async () => {
+    try {
+      const result = await signOut({}).unwrap();
+      if (result.success) {
+        toast.success(result.message);
+        localStorage.removeItem("user");
+        dispatch(setUser(null));
+        dispatch(setCart([]));
+
+        navigate("/");
+      } else {
+        throw new Error(result.message);
       }
-    };
+    } catch (error: any) {
+      toast.error(error.message);
+    }
+  };
 
   const {
     register: registerInfos,
@@ -251,7 +250,7 @@ const Profile = () => {
                         required: "The firstname is required",
                         setValueAs: (value: string) => value.trim(),
                       })}
-                      className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${infosErros.firstname ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
+                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${infosErros.firstname ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
                     />
                   </div>
                   {infosErros.firstname && (
@@ -277,7 +276,7 @@ const Profile = () => {
                         required: "The lastname is required",
                         setValueAs: (value: string) => value.trim(),
                       })}
-                      className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${infosErros.lastname ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
+                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${infosErros.lastname ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
                     />
                   </div>
                   {infosErros.lastname && (
@@ -290,7 +289,7 @@ const Profile = () => {
 
               <div className="pt-2 flex justify-end">
                 <button
-                disabled={isInfosSubmitting}
+                  disabled={isInfosSubmitting}
                   type="submit"
                   className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary ${isInfosSubmitting ? "opacity-70" : ""} text-white text-sm font-semibold hover:bg-primary/90 shadow-xs active:scale-[0.98] transition cursor-pointer`}
                 >
@@ -339,7 +338,7 @@ const Profile = () => {
                       {...PasswordsRegister("currentPassword", {
                         required: "The current password is required",
                       })}
-                      className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${passwordsErrors.currentPassword ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
+                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${passwordsErrors.currentPassword ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
                     />
                     <button
                       type="button"
@@ -376,7 +375,7 @@ const Profile = () => {
                           required: "The new password is required",
                         })}
                         placeholder="Enter new password"
-                        className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${passwordsErrors.newPassword ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
+                        className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${passwordsErrors.newPassword ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
                       />
                       <button
                         type="button"
@@ -412,7 +411,7 @@ const Profile = () => {
                         })}
                         type={showConfirmPassword ? "text" : "password"}
                         placeholder="Confirm new password"
-                        className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${passwordsErrors.confirmPassword ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
+                        className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border  text-slate-800 dark:text-gray-100 ${passwordsErrors.confirmPassword ? "border-red-500 ring-1 ring-rose-500/40" : "border-slate-200 dark:border-gray-700 focus:border-primary"}  transition`}
                       />
                       <button
                         type="button"
@@ -437,13 +436,16 @@ const Profile = () => {
 
               <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                 <button
-                disabled={signoutLoading}
+                  disabled={signoutLoading}
                   type="button"
                   onClick={handleSignOut}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-sm font-semibold hover:bg-rose-100 dark:hover:bg-rose-500/20 transition cursor-pointer"
                 >
-                  {!signoutLoading ? <LogOut size={16} />
-                  :<Loader2 size={20} className="animate-spin"/>}
+                  {!signoutLoading ? (
+                    <LogOut size={16} />
+                  ) : (
+                    <Loader2 size={20} className="animate-spin" />
+                  )}
                   <span>{signoutLoading ? "Signing Out..." : "Sign Out"}</span>
                 </button>
 

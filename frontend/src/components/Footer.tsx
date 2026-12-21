@@ -40,7 +40,7 @@ const Footer = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="flex-1 min-w-0 px-4 py-2.5 text-sm rounded-xl bg-gray-50 dark:bg-gray-800 border border-slate-200 dark:border-gray-700 text-slate-800 dark:text-gray-100 placeholder:text-slate-400 focus:border-primary transition"
+              className="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-slate-200 dark:border-gray-700 text-slate-800 dark:text-gray-100 placeholder:text-slate-400 focus:border-primary transition"
             />
             <button
               type="submit"
@@ -132,7 +132,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm text-gray-400">
               <li className="flex items-center gap-2.5">
                 <Mail size={15} className="text-blue-400 shrink-0" />
-                <span>contact@swiftshop.com</span>
+                <span>johaninho2432006@gmail.com</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone size={15} className="text-blue-400 shrink-0" />

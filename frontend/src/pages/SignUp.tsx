@@ -120,7 +120,7 @@ const SignUp = () => {
                     type="text"
                     autoComplete="given-name"
                     placeholder="John"
-                    className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-4 py-3 text-sm rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
+                    className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-4 py-3rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
                       errors.firstname
                         ? "border-rose-500 ring-1 ring-rose-500/40"
                         : "border-slate-200 dark:border-gray-700 focus:border-primary dark:focus:border-blue-500 focus:ring-2 focus:ring-primary/15"
@@ -155,7 +155,7 @@ const SignUp = () => {
                     type="text"
                     autoComplete="family-name"
                     placeholder="Doe"
-                    className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-4 py-3 text-sm rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
+                    className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-4 py-3 rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
                       errors.lastname
                         ? "border-rose-500 ring-1 ring-rose-500/40"
                         : "border-slate-200 dark:border-gray-700 focus:border-primary dark:focus:border-blue-500 focus:ring-2 focus:ring-primary/15"
@@ -192,7 +192,7 @@ const SignUp = () => {
                   type="email"
                   autoComplete="email"
                   placeholder="example@abc.com"
-                  className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-4 py-3 text-sm rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
+                  className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-4 py-3 rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
                     errors.email
                       ? "border-rose-500 ring-1 ring-rose-500/40"
                       : "border-slate-200 dark:border-gray-700 focus:border-primary dark:focus:border-blue-500 focus:ring-2 focus:ring-primary/15"
@@ -233,7 +233,7 @@ const SignUp = () => {
                   type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   placeholder="At least 6 characters"
-                  className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-11 py-3 text-sm rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
+                  className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-11 py-3 rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
                     errors.password
                       ? "border-rose-500 ring-1 ring-rose-500/40"
                       : "border-slate-200 dark:border-gray-700 focus:border-primary dark:focus:border-blue-500 focus:ring-2 focus:ring-primary/15"

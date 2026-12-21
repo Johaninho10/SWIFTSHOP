@@ -85,7 +85,7 @@ const AddReview = ({
           Your Review
         </label>
         <textarea
-          className="border border-slate-200 dark:border-gray-600 bg-slate-50 dark:bg-gray-700 w-full resize-none rounded-xl h-36 p-4 text-sm text-slate-700 dark:text-gray-200 focus:ring-2 focus:ring-primary/40 transition-all duration-200"
+          className="border border-slate-200 dark:border-gray-600 bg-slate-50 dark:bg-gray-700 w-full resize-none rounded-xl h-36 p-4 text-slate-700 dark:text-gray-200 focus:ring-2 focus:ring-primary/70 transition-all duration-200"
           placeholder="Share your thoughts about this product..."
           value={text}
           onChange={(e) => setText(e.target.value)}

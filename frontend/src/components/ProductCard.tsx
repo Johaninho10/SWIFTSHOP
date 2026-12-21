@@ -92,6 +92,7 @@ const ProductCard = (product: Product) => {
     <motion.div
       initial={{ y: 20, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
+      viewport={{once: true}}
       transition={{ duration: 1, ease: "easeInOut" }}
     >
       <div className="bg-[#E6E9F2] dark:bg-gray-800 rounded-xl overflow-hidden w-full h-50 aspect-square group relative flex items-center justify-center">
