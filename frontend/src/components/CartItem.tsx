@@ -1,8 +1,11 @@
 import { motion } from "motion/react";
 import { Trash2, Minus, Plus } from "lucide-react";
 import { useState } from "react";
-import  toast  from "react-hot-toast";
-import { useUpdateCartMutation } from "../app/services/cart";
+import toast from "react-hot-toast";
+import {
+  useClearCartMutation,
+  useUpdateCartMutation,
+} from "../app/services/cart";
 import { useSelector, useDispatch } from "react-redux";
 import { setCart } from "../app/features/cart";
 
@@ -37,12 +40,13 @@ type Store = {
 const CartItem = (item: CartItem) => {
   const [quantity, setQuantity] = useState<string>(String(item.quantity));
   const [updateCart, { isLoading }] = useUpdateCartMutation();
+  const [_clear, { isLoading: clearingCart }] = useClearCartMutation();
 
   const cart = useSelector((store: Store) => store.cart.cart);
   const dispatch = useDispatch();
 
   const handleUpdateCart = async (qty: number) => {
-    const prev = quantity
+    const prev = quantity;
     try {
       if (qty < 0) {
         throw new Error();
@@ -52,7 +56,7 @@ const CartItem = (item: CartItem) => {
         quantity: qty,
         color: item.color,
       }).unwrap();
-      
+
       if (!result.success) {
         throw new Error(result.message);
       }
@@ -78,10 +82,10 @@ const CartItem = (item: CartItem) => {
         });
         toast.success("Cart Updated");
       }
-      setQuantity(qty.toString())
+      setQuantity(qty.toString());
       dispatch(setCart(cartCopy));
     } catch (error) {
-      setQuantity(prev)
+      setQuantity(prev);
       toast.error("Something went wrong");
     }
   };
@@ -146,7 +150,7 @@ const CartItem = (item: CartItem) => {
           <div className="flex items-center rounded-xl border border-slate-200 dark:border-gray-600 overflow-hidden">
             <button
               className="w-9 h-9 flex items-center justify-center text-slate-600 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-gray-700 disabled:opacity-40 transition-colors"
-              disabled={isLoading || item.quantity === 1}
+              disabled={isLoading || clearingCart || item.quantity === 1}
               onClick={async () => {
                 if (item.quantity !== 1) {
                   await handleUpdateCart(item.quantity - 1);
@@ -165,6 +169,7 @@ const CartItem = (item: CartItem) => {
                 type="text"
                 className="w-10 h-9 text-center text-sm font-medium text-slate-700 dark:text-white bg-transparent focus:outline-none focus:ring-1 focus:ring-inset focus:ring-primary transition-all"
                 value={quantity}
+                readOnly={clearingCart}
                 onChange={(e) => {
                   const value = Number(e.target.value);
 
@@ -189,7 +194,7 @@ const CartItem = (item: CartItem) => {
 
             <button
               className="w-9 h-9 flex items-center justify-center text-slate-600 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-gray-700 disabled:opacity-40 transition-colors"
-              disabled={isLoading}
+              disabled={isLoading || clearingCart}
               onClick={async () => {
                 await handleUpdateCart(item.quantity + 1);
               }}

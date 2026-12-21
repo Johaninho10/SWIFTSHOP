@@ -478,7 +478,13 @@ export const signIn = asyncHandler(
       .json({
         success: true,
         message: "Signed In successfully!",
-        user: userWithoutPassword,
+        user: {
+          id: user.id,
+          firstname: user.firstname,
+          lastname: user.lastname,
+          email: user.email,
+          role: user.role,
+        },
         cart,
       });
   },

@@ -10,6 +10,8 @@ import Cart from "../pages/Cart";
 import Details from "../pages/Details";
 import Search from "../pages/Search";
 import Status from "../pages/Status";
+import Orders from "../pages/Orders";
+import Profile from "../pages/Profile";
 
 const router = createBrowserRouter([
   {
@@ -55,6 +57,14 @@ const router = createBrowserRouter([
           {
             path: "/status/:reference",
             element: <Status />,
+          },
+          {
+            path: "/orders",
+            element: <Orders />,
+          },
+          {
+            path: "/profile",
+            element: <Profile />,
           },
         ],
       },

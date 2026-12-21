@@ -1,4 +1,14 @@
-import { User, Mail, Lock, Loader } from "lucide-react";
+import { useState } from "react";
+import {
+  User,
+  Mail,
+  Lock,
+  Loader2,
+  Eye,
+  EyeOff,
+  ArrowLeft,
+  ArrowRight,
+} from "lucide-react";
 import { useSelector } from "react-redux";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
@@ -23,6 +33,7 @@ type State = {
 
 const SignUp = () => {
   const theme = useSelector((state: State) => state?.ui?.theme);
+  const [showPassword, setShowPassword] = useState(false);
   const [signUp] = useSignUpMutation();
   const navigate = useNavigate();
   const {
@@ -52,149 +63,236 @@ const SignUp = () => {
   };
 
   return (
-    <div className="bg-secondary dark:bg-gray-950 min-h-screen flex justify-center items-center">
-      <motion.form
-        onSubmit={handleSubmit(onSubmit)}
-        className="w-[90%] max-w-100 mx-auto bg-white dark:bg-gray-800 py-2 pb-4 px-6 rounded-xl shadow-[0px_0px_20px_rgba(0,0,0,0.2)] dark:shadow-none"
-        initial={{ y: 20, opacity: 0 }}
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center px-4 py-10 transition-colors">
+      <motion.div
+        initial={{ y: 18, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1, ease: "easeInOut" }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="w-full max-w-110 bg-white dark:bg-gray-900 rounded-3xl border border-slate-200/80 dark:border-gray-800 shadow-xl overflow-hidden"
       >
-        <Link to={'/'}>
-          <img
-            src={theme === "dark" ? "/logo-white.png" : "/logo.png"}
-            alt="logo"
-            className="w-10 mx-auto"
-          />
-        </Link>
-        <h1 className="text-center text-slate-800 dark:text-slate-200 text-2xl font-medium">
-          Create an account
-        </h1>
-        <p className="text-slate-700 dark:text-slate-300 text-center text-sm">
-          Join the technological experience
-        </p>
 
-        <div className="mt-3 flex flex-col space-y-2.5">
-          <div className="flex flex-col gap-y-1 text-slate-800 dark:text-slate-200">
-            <label htmlFor="firstname" className=" font-medium">
-              Firstname:
-            </label>
-            <div className="relative text-slate-700 dark:text-slate-200">
-              <input
-                type="text"
-                className={`w-full bg-[#F2F3FE] dark:bg-slate-700 border border-slate-400 pl-11 py-2 rounded-md ${errors.firstname ? "ring-1 ring-red-500 dark:ring-red-300" : "focus:ring-1 focus:ring-primary"}  transition-all duration-300`}
-                placeholder="John"
-                {...register("firstname", {
-                  required: "The firstname is required",
-                  setValueAs: (value: string) => value.trim(),
-                })}
+        {/* Right Form Panel */}
+        <div className="p-6 sm:p-10 flex flex-col justify-center">
+          <div className="flex items-center justify-between mb-6">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-gray-400 hover:text-primary dark:hover:text-blue-400 transition"
+            >
+              <ArrowLeft size={14} />
+              <span>Back to store</span>
+            </Link>
+
+            <Link to="/" className="lg:hidden">
+              <img
+                src={theme === "dark" ? "/logo-white.png" : "/logo.png"}
+                alt="SWIFTSHOP"
+                className="h-8 object-contain"
               />
-              <User className="absolute top-1/2 -translate-y-1/2 left-3" />
-            </div>
-            {errors.firstname && (
-              <span className="text-sm text-red-500 dark:text-red-300">
-                {errors.firstname.message}
-              </span>
-            )}
+            </Link>
           </div>
 
-          <div className="flex flex-col gap-y-1 text-slate-800 dark:text-slate-200">
-            <label htmlFor="lastname" className=" font-medium">
-              Lastname:
-            </label>
-            <div className="relative text-slate-700 dark:text-slate-200">
-              <input
-                type="text"
-                className={`w-full bg-[#F2F3FE] dark:bg-slate-700 border border-slate-400 pl-11 py-2 rounded-md ${errors.lastname ? "ring-1 ring-red-500 dark:ring-red-300" : "focus:ring-1 focus:ring-primary"}  transition-all duration-300`}
-                placeholder="Doe"
-                {...register("lastname", {
-                  required: "The lastname is required",
-                  setValueAs: (value: string) => value.trim(),
-                })}
-              />
-              <User className="absolute top-1/2 -translate-y-1/2 left-3" />
-            </div>
-            {errors.lastname && (
-              <span className="text-red-500 dark:text-red-300 text-sm">
-                {errors.lastname.message}
-              </span>
-            )}
+          <div className="mb-6">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-white">
+              Create an Account
+            </h1>
+            <p className="mt-1.5 text-sm text-slate-500 dark:text-gray-400">
+              Join the technological experience today
+            </p>
           </div>
 
-          <div className="flex flex-col gap-y-1 text-slate-800 dark:text-slate-200">
-            <label htmlFor="firstname" className=" font-medium">
-              Email:
-            </label>
-            <div className="relative text-slate-700 dark:text-slate-200">
-              <input
-                type="email"
-                className={`w-full bg-[#F2F3FE] dark:bg-slate-700 border border-slate-400 pl-11 py-2 rounded-md ${errors.email ? "ring-1 ring-red-500 dark:ring-red-300" : "focus:ring-1 focus:ring-primary"}  transition-all duration-300`}
-                placeholder="example@abc.com"
-                {...register("email", {
-                  required: "The email is required",
-                  pattern: {
-                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                    message: "Invalid email format",
-                  },
-                  setValueAs: (value: string) => value.trim(),
-                })}
-              />
-              <Mail className="absolute top-1/2 -translate-y-1/2 left-3" />
-            </div>
-            {errors.email && (
-              <span className="text-red-500 text-sm dark:text-red-300">
-                {errors.email.message}
-              </span>
-            )}
-          </div>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            {/* First & Last Name */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="signup-firstname"
+                  className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-gray-300 block"
+                >
+                  First Name
+                </label>
+                <div className="relative">
+                  <User
+                    size={17}
+                    className="absolute top-1/2 -translate-y-1/2 left-3.5 text-slate-400"
+                  />
+                  <input
+                    id="signup-firstname"
+                    type="text"
+                    autoComplete="given-name"
+                    placeholder="John"
+                    className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-4 py-3 text-sm rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
+                      errors.firstname
+                        ? "border-rose-500 ring-1 ring-rose-500/40"
+                        : "border-slate-200 dark:border-gray-700 focus:border-primary dark:focus:border-blue-500 focus:ring-2 focus:ring-primary/15"
+                    }`}
+                    {...register("firstname", {
+                      required: "First name is required",
+                      setValueAs: (value: string) => value.trim(),
+                    })}
+                  />
+                </div>
+                {errors.firstname && (
+                  <p className="text-rose-500 dark:text-rose-400 text-xs font-medium">
+                    {errors.firstname.message}
+                  </p>
+                )}
+              </div>
 
-          <div className="flex flex-col gap-y-1 text-slate-800 dark:text-slate-200">
-            <label htmlFor="password" className=" font-medium">
-              Password:
-            </label>
-            <div className="relative text-slate-700 dark:text-slate-200">
-              <input
-                type="password"
-                className={`w-full bg-[#F2F3FE] dark:bg-slate-700 border border-slate-400 pl-11 py-2 rounded-md ${errors.password ? "ring-1 ring-red-500 dark:ring-red-300" : "focus:ring-1 focus:ring-primary"}  transition-all duration-300`}
-                placeholder="••••••••"
-                {...register("password", {
-                  required: "The password is required",
-                  minLength: {
-                    value: 6,
-                    message: "The password must contain at least 6 caracters",
-                  },
-                })}
-              />
-              <Lock className="absolute top-1/2 -translate-y-1/2 left-3" />
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="signup-lastname"
+                  className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-gray-300 block"
+                >
+                  Last Name
+                </label>
+                <div className="relative">
+                  <User
+                    size={17}
+                    className="absolute top-1/2 -translate-y-1/2 left-3.5 text-slate-400"
+                  />
+                  <input
+                    id="signup-lastname"
+                    type="text"
+                    autoComplete="family-name"
+                    placeholder="Doe"
+                    className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-4 py-3 text-sm rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
+                      errors.lastname
+                        ? "border-rose-500 ring-1 ring-rose-500/40"
+                        : "border-slate-200 dark:border-gray-700 focus:border-primary dark:focus:border-blue-500 focus:ring-2 focus:ring-primary/15"
+                    }`}
+                    {...register("lastname", {
+                      required: "Last name is required",
+                      setValueAs: (value: string) => value.trim(),
+                    })}
+                  />
+                </div>
+                {errors.lastname && (
+                  <p className="text-rose-500 dark:text-rose-400 text-xs font-medium">
+                    {errors.lastname.message}
+                  </p>
+                )}
+              </div>
             </div>
-            {errors.password && (
-              <span className="text-red-500 dark:text-red-300 text-sm">
-                {errors.password.message}
-              </span>
-            )}
-          </div>
 
-          <button
-            className={`${isSubmitting ? "bg-primary/60" : "bg-primary"} text-white py-2 rounded-lg flex justify-center items-center gap-x-2`}
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? (
-              <>
-                <Loader className="animate-spin" />
-                <span>Submiting...</span>
-              </>
-            ) : (
-              <span>Sign Up</span>
-            )}
-          </button>
+            {/* Email */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="signup-email"
+                className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-gray-300 block"
+              >
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail
+                  size={17}
+                  className="absolute top-1/2 -translate-y-1/2 left-3.5 text-slate-400"
+                />
+                <input
+                  id="signup-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="example@abc.com"
+                  className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-4 py-3 text-sm rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
+                    errors.email
+                      ? "border-rose-500 ring-1 ring-rose-500/40"
+                      : "border-slate-200 dark:border-gray-700 focus:border-primary dark:focus:border-blue-500 focus:ring-2 focus:ring-primary/15"
+                  }`}
+                  {...register("email", {
+                    required: "The email is required",
+                    pattern: {
+                      value:
+                        /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                      message: "Invalid email format",
+                    },
+                    setValueAs: (value: string) => value.trim(),
+                  })}
+                />
+              </div>
+              {errors.email && (
+                <p className="text-rose-500 dark:text-rose-400 text-xs font-medium">
+                  {errors.email.message}
+                </p>
+              )}
+            </div>
+
+            {/* Password */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="signup-password"
+                className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-gray-300 block"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <Lock
+                  size={17}
+                  className="absolute top-1/2 -translate-y-1/2 left-3.5 text-slate-400"
+                />
+                <input
+                  id="signup-password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="new-password"
+                  placeholder="At least 6 characters"
+                  className={`w-full bg-gray-50 dark:bg-gray-800 border pl-11 pr-11 py-3 text-sm rounded-xl text-slate-800 dark:text-gray-100 placeholder:text-slate-400 transition ${
+                    errors.password
+                      ? "border-rose-500 ring-1 ring-rose-500/40"
+                      : "border-slate-200 dark:border-gray-700 focus:border-primary dark:focus:border-blue-500 focus:ring-2 focus:ring-primary/15"
+                  }`}
+                  {...register("password", {
+                    required: "The password is required",
+                    minLength: {
+                      value: 6,
+                      message: "Password must contain at least 6 characters",
+                    },
+                  })}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute top-1/2 -translate-y-1/2 right-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-gray-200 cursor-pointer"
+                >
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </div>
+              {errors.password && (
+                <p className="text-rose-500 dark:text-rose-400 text-xs font-medium">
+                  {errors.password.message}
+                </p>
+              )}
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full mt-2 bg-primary hover:bg-primary/90 disabled:bg-primary/60 text-white font-semibold py-3 rounded-xl shadow-md hover:shadow-lg active:scale-[0.99] transition flex justify-center items-center gap-2 text-sm cursor-pointer disabled:cursor-not-allowed"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  <span>Creating account...</span>
+                </>
+              ) : (
+                <>
+                  <span>Create Account</span>
+                  <ArrowRight size={17} />
+                </>
+              )}
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-sm text-slate-500 dark:text-gray-400">
+            Already have an account?{" "}
+            <Link
+              to="/signin"
+              className="font-semibold text-primary dark:text-blue-400 hover:underline"
+            >
+              Sign In
+            </Link>
+          </p>
         </div>
-        <p className="mt-2 text-end text-slate-700 dark:text-gray-300">
-          Already has an account ?{" "}
-          <Link to={"/signin"} className="text-primary hover:underline">
-            Sign In
-          </Link>
-        </p>
-      </motion.form>
+      </motion.div>
     </div>
   );
 };

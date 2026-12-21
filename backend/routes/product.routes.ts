@@ -6,6 +6,7 @@ import {
   createProduct,
   deleteImage,
   deleteProduct,
+  getBestSellers,
   getNewArrivals,
   getProduct,
   getProducts,
@@ -19,6 +20,7 @@ const productRouter = Router();
 productRouter.get("/", getProducts);
 productRouter.get("/similar/:id", getSimilarProducts);
 productRouter.get("/new-arrivals", getNewArrivals);
+productRouter.get("/best-sellers", getBestSellers)
 productRouter.get("/:id", getProduct);
 productRouter.post(
   "/create",

@@ -3,6 +3,7 @@ import { useGetWishlistQuery } from "../app/services/user";
 import Navbar from "../components/Navbar";
 import ProductCardSkeleton from "../components/ProductCardSkeleton";
 import ProductCard from "../components/ProductCard";
+import Footer from "../components/Footer";
 
 type Image = {
   url: string;
@@ -30,7 +31,7 @@ const WishList = () => {
   return (
     <div className="w-screen min-h-screen dark:bg-gray-950 pt-[10vh]">
       <Navbar />
-      <div className="pt-10 px-5 md:px-[5%] lg:px-[10%]">
+      <div className="pt-10 pb-5 px-5 md:px-[5%] lg:px-[10%]">
         <h1 className="text-3xl text-slate-700 dark:text-gray-300 font-medium mb-2">
           Your Wishlist
         </h1>
@@ -64,6 +65,7 @@ const WishList = () => {
             })}
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

@@ -16,11 +16,34 @@ const userApi = createApi({
     }),
     getCart: build.query({
       query: () => "/cart",
-      providesTags: ["Cart"]
+      providesTags: ["Cart"],
+    }),
+    getOrders: build.query({
+      query: () => "/orders",
+    }),
+    updateInformations: build.mutation({
+      query: (body) => ({
+        url: "/",
+        method: "PATCH",
+        body,
+      }),
+    }),
+    updatePassword: build.mutation({
+      query: (body) => ({
+        url: "/password",
+        method: "PATCH",
+        body,
+      }),
     }),
   }),
 });
 
-export const { useGetUserQuery, useGetWishlistQuery, useGetCartQuery } =
-  userApi;
+export const {
+  useGetUserQuery,
+  useGetWishlistQuery,
+  useGetCartQuery,
+  useGetOrdersQuery,
+  useUpdateInformationsMutation,
+  useUpdatePasswordMutation,
+} = userApi;
 export default userApi;

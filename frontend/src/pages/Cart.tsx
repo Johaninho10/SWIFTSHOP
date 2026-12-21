@@ -13,6 +13,7 @@ import toast from "react-hot-toast";
 import { useClearCartMutation } from "../app/services/cart";
 import { setCart } from "../app/features/cart";
 import { useCreateCheckoutMutation } from "../app/services/order";
+import Footer from "../components/Footer";
 
 type Image = {
   url: string;
@@ -234,6 +235,7 @@ const Cart = () => {
           </div>
         </div>
       )}
+      <Footer />
     </div>
   );
 };

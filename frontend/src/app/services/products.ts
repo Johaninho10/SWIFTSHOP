@@ -6,7 +6,7 @@ const baseUrl = import.meta.env.VITE_BASE_URL + "/product";
 const productsApi = createApi({
   reducerPath: "productsApi",
   baseQuery: fetchBaseQuery({ baseUrl, credentials: "include" }),
-  tagTypes: ["NewArrivals", "Product", "Products", "Similar"],
+  tagTypes: ["NewArrivals", "BestSellers", "Product", "Products", "Similar"],
   endpoints: (build) => ({
     fetchProducts: build.query({
       query: ({
@@ -52,13 +52,23 @@ const productsApi = createApi({
       query: () => "/new-arrivals",
       providesTags: ["NewArrivals"],
     }),
+    getBestSellers: build.query({
+      query: () => "/best-sellers",
+      providesTags: ["BestSellers"],
+    }),
     toggleWish: build.mutation({
       query: (body) => ({
         url: "/toggle-wish",
         method: "POST",
         body,
       }),
-      invalidatesTags: ["NewArrivals", "Products", "Product", "Similar"],
+      invalidatesTags: [
+        "NewArrivals",
+        "BestSellers",
+        "Products",
+        "Product",
+        "Similar",
+      ],
       onQueryStarted: async (_arg, { dispatch, queryFulfilled }) => {
         try {
           await queryFulfilled;
@@ -75,5 +85,6 @@ export const {
   useToggleWishMutation,
   useFetchProductsQuery,
   useGetSimilarProductsQuery,
+  useGetBestSellersQuery
 } = productsApi;
 export default productsApi;

@@ -4,6 +4,7 @@ import prisma from "../lib/prisma.js";
 import jwt from "jsonwebtoken";
 import type { JwtPayload } from "jsonwebtoken";
 import type { User } from "../generated/prisma/client.js";
+import bcrypt from "bcryptjs";
 
 declare global {
   namespace Express {
@@ -35,6 +36,7 @@ export const getUser = asyncHandler(
       firstname: user.firstname,
       lastname: user.lastname,
       email: user.email,
+      role: user.role,
     };
 
     res.setHeader("Cache-Control", "private, no-store");
@@ -170,6 +172,133 @@ export const getCart = asyncHandler(
     res.status(200).json({
       success: true,
       cart,
+    });
+  },
+);
+
+export const getOrders = asyncHandler(async (req: Request, res: Response) => {
+  const { user } = req;
+
+  if (!user) {
+    throw new Error();
+  }
+
+  const orders = await prisma.order.findMany({
+    where: {
+      userId: user.id,
+    },
+    include: {
+      orderItems: {
+        include: {
+          product: {
+            select: {
+              images: {
+                select: {
+                  url: true,
+                },
+              },
+              price: true,
+            },
+          },
+        },
+      },
+      payment: {
+        select: {
+          amount: true,
+        },
+      },
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+
+  res.status(200).json({
+    success: true,
+    orders,
+  });
+});
+
+export const updateInformations = asyncHandler(
+  async (
+    req: Request<{}, unknown, { firstname: string; lastname: string }>,
+    res: Response,
+  ) => {
+    const { firstname, lastname } = req.body;
+    const { user } = req;
+
+    if (!user) {
+      throw new Error();
+    }
+
+    if (!firstname?.trim() || !lastname?.trim()) {
+      throw new Error("The firstname and the last name are required");
+    }
+
+    await prisma.user.update({
+      where: {
+        id: user.id,
+      },
+      data: {
+        firstname,
+        lastname,
+      },
+    });
+
+    res.status(200).json({
+      success: true,
+      user: {
+        id: user.id,
+        email: user.firstname,
+        firstname: firstname.trim(),
+        lastname: lastname.trim(),
+      },
+      message: "Informations updated successfully",
+    });
+  },
+);
+
+export const updatePassword = asyncHandler(
+  async (
+    req: Request<{}, unknown, { currentPassword: string; newPassword: string }>,
+    res: Response,
+  ) => {
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword.trim() || !newPassword.trim()) {
+      throw new Error("The current password and the new password are required");
+    }
+
+    if (newPassword.length < 6) {
+      throw new Error("The password must have at least 6 characters");
+    }
+
+    const { user } = req;
+
+    if (!user) {
+      throw new Error();
+    }
+
+    const passwordMatch = await bcrypt.compare(currentPassword, user.password);
+
+    if (!passwordMatch) {
+      throw new Error("Incorrect password");
+    }
+
+    const newPasswordHash = await bcrypt.hash(newPassword, 10);
+
+    await prisma.user.update({
+      where: {
+        id: user.id,
+      },
+      data: {
+        password: newPasswordHash,
+      },
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Password updated successfully",
     });
   },
 );

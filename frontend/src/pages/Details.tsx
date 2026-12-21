@@ -37,6 +37,7 @@ import UpdateReview from "../components/UpdateReview";
 import ShowReviews from "../components/ShowReviews";
 import ProductCardSkeleton from "../components/ProductCardSkeleton";
 import ProductCard from "../components/ProductCard";
+import Footer from "../components/Footer";
 
 type Image = {
   url: string;
@@ -255,7 +256,7 @@ const Details = () => {
   }, [data, isLoading]);
 
   return (
-    <div className="min-h-screen dark:bg-gray-950 pt-[10vh]">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 pt-[10vh]">
       <Navbar />
 
       {/* ── Main Product Section (Images & Info) ── */}
@@ -872,6 +873,7 @@ const Details = () => {
           changeUpdateReview={(value: boolean) => setShowUpdateReview(value)}
         />
       )}
+      <Footer />
     </div>
   );
 };

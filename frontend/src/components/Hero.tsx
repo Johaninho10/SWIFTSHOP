@@ -12,7 +12,7 @@ const Hero = () => {
   const prevEl = useRef<HTMLButtonElement>(null);
   const nextEl = useRef<HTMLButtonElement>(null);
   return (
-    <div className="px-5 md:px-[5%] lg:px-[10%] bg-secondary dark:bg-gray-950 py-10 transition-all">
+    <div className="px-5 md:px-[5%] lg:px-[10%] dark:bg-gray-950 py-10 transition-all">
       <div className="relative">
         <button
           ref={prevEl}
@@ -54,7 +54,7 @@ const Hero = () => {
             nextEl: nextEl.current,
           }}
           modules={[Autoplay, Pagination, Navigation]}
-          className="mySwiper rounded-2xl sm:rounded-3xl overflow-hidden"
+          className="mySwiper rounded-2xl sm:rounded-3xl overflow-hidden shadow-md"
         >
           <SwiperSlide className="flex! flex-col-reverse md:flex-row items-center justify-between bg-[#E6E9F2] dark:bg-gray-800 py-8 md:px-20 px-5 mt-6 rounded-xl min-w-full">
             <div className="flex flex-col space-y-4">

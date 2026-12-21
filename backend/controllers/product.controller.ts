@@ -42,7 +42,8 @@ export const getProducts = asyncHandler(
       { query?: string; category?: string; subCategory?: string; page?: string }
     >,
     res: Response,
-  ) => {    const { query, category, subCategory, page = "1" } = req.query;
+  ) => {
+    const { query, category, subCategory, page = "1" } = req.query;
 
     const where: any = {};
 
@@ -203,8 +204,6 @@ export const getProducts = asyncHandler(
 
     const totalPages = Math.ceil(total / take);
 
-
-
     res.status(200).json({
       success: true,
       products,
@@ -300,6 +299,142 @@ export const getNewArrivals = asyncHandler(
     });
   },
 );
+
+/**
+ * Enrich a list of products with average rating, review count, and wishlist status for the authenticated user.
+ */
+const enrichProducts = async (products: any[], token?: string) => {
+  if (products.length === 0) return [];
+
+  const productsIDs = products.map((product: any) => product.id);
+
+  const reviewsGroupBy = await prisma.review.groupBy({
+    by: "productId",
+    _avg: {
+      rate: true,
+    },
+    _count: {
+      id: true,
+    },
+    where: {
+      productId: {
+        in: productsIDs,
+      },
+    },
+  });
+
+  let wishedProductsIDs: string[] = [];
+
+  if (token) {
+    try {
+      const { userId } = jwt.verify(
+        token,
+        String(process.env.JWT_SECRET_KEY),
+      ) as AuthPayload;
+      const user = await prisma.user.findUnique({
+        where: {
+          id: userId,
+        },
+      });
+      if (user) {
+        const wishes = await prisma.wish.findMany({
+          where: {
+            userId: user.id,
+          },
+        });
+        wishedProductsIDs = wishes.map((wish) => wish.productId);
+      }
+    } catch {
+      wishedProductsIDs = [];
+    }
+  }
+
+  return products.map((product: any) => {
+    const reviewGroupBy = reviewsGroupBy.find(
+      (item) => item.productId === product.id,
+    );
+
+    return {
+      ...product,
+      saved: wishedProductsIDs.includes(product.id),
+      rate: reviewGroupBy ? reviewGroupBy._avg.rate : 0,
+      reviews: reviewGroupBy ? reviewGroupBy._count.id : 0,
+    };
+  });
+};
+
+export const getBestSellers = asyncHandler(
+  async (req: Request, res: Response) => {
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+    const bestSellerGroups = await prisma.orderItem.groupBy({
+      by: ["productId"],
+      _sum: {
+        quantity: true,
+      },
+      where: {
+        order: {
+          createdAt: {
+            gte: thirtyDaysAgo,
+          },
+          status: {
+            not: "CANCELLED",
+          },
+        },
+      },
+      orderBy: {
+        _sum: {
+          quantity: "desc",
+        },
+      },
+      take: 10,
+    });
+
+    if (bestSellerGroups.length === 0) {
+      res.status(200).json({
+        success: true,
+        products: [],
+      });
+      return;
+    }
+
+    const bestSellerIds = bestSellerGroups.map((group) => group.productId);
+
+    const unsortedProducts = await prisma.product.findMany({
+      where: {
+        id: {
+          in: bestSellerIds,
+        },
+      },
+      include: {
+        images: {
+          select: {
+            url: true,
+          },
+        },
+      },
+    });
+
+    // Preserve descending sales-quantity order from groupBy
+    const productsById = new Map(
+      unsortedProducts.map((product) => [product.id, product]),
+    );
+    const orderedProducts = bestSellerIds
+      .map((id) => productsById.get(id))
+      .filter((product): product is NonNullable<typeof product> =>
+        Boolean(product),
+      );
+
+    const products = await enrichProducts(orderedProducts, req.cookies?.token);
+
+    res.status(200).json({
+      success: true,
+      products,
+    });
+  },
+);
+
 
 export const getProduct = asyncHandler(
   async (req: Request, res: Response, next: NextFunction) => {
@@ -407,9 +542,9 @@ export const getSimilarProducts = asyncHandler(
       include: {
         images: {
           select: {
-            url: true
-          }
-        }
+            url: true,
+          },
+        },
       },
       take: 5,
     });
